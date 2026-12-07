@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góc Review Chuẩn - Đánh Giá Sản Phẩm, So Sánh Giá & Mã Giảm Giá</title>
+  <meta name="description" content="Chuyên trang đánh giá sản phẩm khách quan, bảng so sánh giá chuẩn xác và tổng hợp mã giảm giá Shopee, TikTok Shop, Lazada." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            shopee: '#EE4D2D',
+            shopeeDark: '#D73211',
+            brandBlue: '#2563EB',
+            brandNavy: '#0F172A',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .ad-grid-bg {
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-100 selection:text-orange-900">
+
+  <!-- ======================================================================= -->
+  <!-- 1. THANH QUẢN TRỊ & KIẾM TIỀN CỐ ĐỊNH TRÊN CÙNG (ADMIN MONETIZATION BAR) -->
+  <!-- ======================================================================= -->
+  <div class="bg-[#0F172A] text-slate-200 text-xs border-b border-slate-800 sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- Trạng thái ID Affiliate & Bộ đếm trực tiếp -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          ID: <strong id="topbar-aff-id" class="text-white">gocreview_vn</strong>
+        </span>
+
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700">
+          <span class="text-slate-400">Clicks: <strong id="topbar-clicks" class="text-white">0</strong></span>
+          <span class="text-slate-600">|</span>
+          <span class="text-slate-400">Hoa hồng ước tính: <strong id="topbar-revenue" class="text-amber-400">0₫</strong></span>
+        </div>
+
+        <!-- Nút gạt Bật/Tắt Google AdSense -->
+        <button onclick="toggleAdSense()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition cursor-pointer">
+          <i data-lucide="layout-template" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>AdSense: <strong id="ads-toggle-label" class="text-emerald-400">BẬT</strong></span>
+        </button>
+      </div>
+
+      <!-- Các nút công cụ quản trị kiếm tiền -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openModal('aff-settings-modal')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white font-semibold transition cursor-pointer">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+          <span>Cài đặt ID Affiliate</span>
+        </button>
+
+        <button onclick="openModal('link-generator-modal')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-semibold transition cursor-pointer">
+          <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+          <span>Tạo Link Affiliate Nhanh</span>
+        </button>
+
+        <button onclick="openModal('new-post-modal')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EE4D2D] hover:bg-[#D73211] text-white font-bold shadow-sm transition cursor-pointer">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+          <span>+ Đăng bài Review mới</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 2. HEADER & THANH ĐIỀU HƯỚNG (PHONG CÁCH WIRECUTTER / ASTRA)            -->
+  <!-- ======================================================================= -->
+  <header class="bg-white border-b border-slate-200 sticky top-[41px] sm:top-[41px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#" onclick="switchView('home', event)" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-[#0F172A] flex items-center justify-center text-[#EE4D2D] shadow-sm group-hover:scale-105 transition">
+          <i data-lucide="award" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-[#0F172A] block leading-none">
+            Góc Review <span class="text-[#EE4D2D]">Chuẩn</span>
+          </span>
+          <span class="text-[11px] text-slate-500 font-medium block mt-0.5">Đánh giá thực tế • So sánh minh bạch</span>
+        </div>
+      </a>
+
+      <!-- Menu Chuyên Mục Desktop -->
+      <nav class="hidden lg:flex items-center gap-1">
+        <button onclick="setCategory('all')" data-category="all" class="nav-cat-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-[#0F172A] text-white transition cursor-pointer">Tất cả</button>
+        <button onclick="setCategory('Đồ gia dụng')" data-category="Đồ gia dụng" class="nav-cat-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">Đồ gia dụng</button>
+        <button onclick="setCategory('Công nghệ')" data-category="Công nghệ" class="nav-cat-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">Công nghệ</button>
+        <button onclick="setCategory('Làm đẹp')" data-category="Làm đẹp" class="nav-cat-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">Làm đẹp</button>
+        <button onclick="setCategory('Sức khỏe')" data-category="Sức khỏe" class="nav-cat-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">Sức khỏe</button>
+      </nav>
+
+      <!-- Nút Nhận Voucher & Hành động nhanh -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="copyVoucher('GOCREVIEW50K')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#EE4D2D] border border-orange-200 text-xs font-bold transition cursor-pointer">
+          <i data-lucide="ticket" class="w-4 h-4"></i>
+          <span>Mã: GOCREVIEW50K</span>
+        </button>
+        <a href="#top-comparison" onclick="switchView('home')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <span>Bảng xếp hạng 2026</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- KHUNG QUẢNG CÁO GOOGLE ADSENSE #1: HEADER LEADERBOARD (728x90)          -->
+  <!-- ======================================================================= -->
+  <div class="adsense-block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div onclick="recordAdClick('Header Leaderboard 728x90')" class="ad-grid-bg bg-white border border-dashed border-slate-300 rounded-2xl p-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 cursor-pointer hover:border-[#2563EB] transition group">
+      <div class="flex items-center gap-3">
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold uppercase tracking-wider shrink-0">Quảng cáo Google AdSense • 728×90</span>
+        <p class="text-xs sm:text-sm text-slate-700 font-medium">
+          <strong class="text-[#0F172A]">Siêu Hội Mua Sắm Shopee & TikTok Shop:</strong> Săn voucher giảm đến 50% ngành hàng Điện tử & Gia dụng chính hãng!
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] group-hover:translate-x-0.5 transition shrink-0">
+        Nhận ưu đãi <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+      </span>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 3. GIAO DIỆN TRANG CHỦ (HOME VIEW)                                      -->
+  <!-- ======================================================================= -->
+  <main id="home-view" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
+
+    <!-- Tuyên bố minh bạch Affiliate đầu trang -->
+    <div class="bg-blue-50/80 border border-blue-200/80 rounded-2xl px-4 py-3 flex items-start sm:items-center gap-3 text-xs text-slate-700">
+      <i data-lucide="shield-check" class="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5 sm:mt-0"></i>
+      <p>
+        <strong>Cam kết độc lập biên tập:</strong> Tất cả bài đánh giá tại <strong>Góc Review Chuẩn</strong> đều dựa trên trải nghiệm thực tế và phân tích thông số minh bạch. Khi bạn mua hàng qua đường dẫn trên trang, chúng tôi có thể nhận hoa hồng từ sàn TMĐT mà <strong>không làm tăng giá bán</strong> của bạn.
+      </p>
+    </div>
+
+    <!-- HERO SECTION + TÌM KIẾM & BỘ LỌC DANH MỤC -->
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
+      <div class="max-w-3xl mx-auto text-center space-y-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-[#EE4D2D] border border-orange-200 text-xs font-bold uppercase tracking-wide">
+          <i data-lucide="flame" class="w-3.5 h-3.5"></i> Cập nhật dữ liệu giá & đánh giá mới nhất 2026
+        </span>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] leading-tight tracking-tight">
+          Đánh Giá Sản Phẩm Thật — Chọn Đúng Đồ Tốt, Mua Đúng Giá Hời
+        </h1>
+
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Chúng tôi thử nghiệm, so sánh thông số và tổng hợp đường link chính hãng kèm mã giảm giá tốt nhất từ Shopee Mall, TikTok Shop và Lazada.
+        </p>
+
+        <!-- Thanh tìm kiếm bài viết -->
+        <div class="pt-2 max-w-xl mx-auto">
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4"></i>
+            <input 
+              type="text" 
+              id="search-box"
+              oninput="handleSearchInput(this.value)"
+              placeholder="Tìm bài review: Máy hút bụi Dyson, Nồi chiên Philips, Keychron..." 
+              class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-blue-500/10 text-sm outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- Bộ lọc danh mục (Mobile & Desktop) -->
+        <div class="pt-3 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setCategory('all')" data-category="all" class="filter-pill shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white transition cursor-pointer">Tất cả</button>
+          <button onclick="setCategory('Đồ gia dụng')" data-category="Đồ gia dụng" class="filter-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Đồ gia dụng</button>
+          <button onclick="setCategory('Công nghệ')" data-category="Công nghệ" class="filter-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Công nghệ</button>
+          <button onclick="setCategory('Làm đẹp')" data-category="Làm đẹp" class="filter-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Làm đẹp</button>
+          <button onclick="setCategory('Sức khỏe')" data-category="Sức khỏe" class="filter-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Sức khỏe</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. BẢNG SO SÁNH TOP 4 SẢN PHẨM BÁN CHẠY (CÓ GẮN LINK AFFILIATE THẬT)  -->
+    <!-- ===================================================================== -->
+    <section id="top-comparison" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#EE4D2D]">🏆 Bảng vàng lựa chọn của biên tập viên</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">So Sánh Top 4 Sản Phẩm Bán Chạy Đáng Mua Nhất</h2>
+        </div>
+        <div class="text-xs text-slate-500 flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+          <span>Tự động gắn mã Affiliate ID: <strong id="table-aff-badge" class="text-[#0F172A]">gocreview_vn</strong></span>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto -mx-5 sm:mx-0">
+        <div class="inline-block min-w-full align-middle px-5 sm:px-0">
+          <table class="min-w-full divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden">
+            <thead class="bg-[#0F172A] text-white text-xs uppercase tracking-wider">
+              <tr>
+                <th class="py-4 px-4 text-left font-bold">Sản phẩm & Điểm số</th>
+                <th class="py-4 px-4 text-left font-bold">Giá tham khảo</th>
+                <th class="py-4 px-4 text-left font-bold">Ưu điểm nổi bật</th>
+                <th class="py-4 px-4 text-center font-bold">Nơi mua chính hãng (Link trực tiếp)</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody" class="divide-y divide-slate-200 bg-white text-sm">
+              <!-- Được render tự động bằng JS để luôn cập nhật đúng Affiliate ID -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. LƯỚI NỘI DUNG CHÍNH: BÀI REVIEW (8 CỘT) + SIDEBAR (4 CỘT)          -->
+    <!-- ===================================================================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- CỘT TRÁI: DANH SÁCH BÀI REVIEW CHI TIẾT -->
+      <div class="lg:col-span-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <h2 id="list-heading" class="text-xl font-extrabold text-[#0F172A] flex items-center gap-2">
+            <i data-lucide="book-open-check" class="w-5 h-5 text-[#2563EB]"></i>
+            <span>Bài Đánh Giá Chi Tiết Mới Nhất</span>
+          </h2>
+          <span id="post-counter" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-700">4 bài viết</span>
+        </div>
+
+        <div id="posts-container" class="space-y-6">
+          <!-- Render danh sách bài review bằng JavaScript -->
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: SIDEBAR KIẾM TIỀN & TƯƠNG TÁC -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+        
+        <!-- Hộp Đăng Ký Nhận Bản Tin & Mã Giảm Giá -->
+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 shadow-md">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 text-[11px] font-bold mb-2">
+            📩 Bản tin Săn Deal & Review
+          </span>
+          <h3 class="font-extrabold text-lg leading-snug mb-2">
+            Nhận Danh Sách Mã Giảm Giá Độc Quyền Mỗi Thứ 2
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Hơn 12.500 độc giả đã nhận bộ sưu tập Deal giảm giá Shopee Mall, TikTok Shop và cẩm nang chọn mua đồ gia dụng bền bỉ.
+          </p>
+          <form onsubmit="handleSubscribe(event)" class="space-y-2.5">
+            <input 
+              type="email" 
+              id="sub-email"
+              required 
+              placeholder="Nhập địa chỉ email của bạn..." 
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-400 text-xs focus:border-[#EE4D2D] outline-none"
+            />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#EE4D2D] hover:bg-[#D73211] text-white font-bold text-xs shadow-sm transition cursor-pointer">
+              Đăng Ký Nhận Mã Ngay
+            </button>
+          </form>
+          <p id="sub-message" class="hidden mt-2.5 text-xs text-emerald-400 font-medium"></p>
+        </div>
+
+        <!-- Top Bài Viết Đọc Nhiều -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="font-extrabold text-base text-[#0F172A] flex items-center gap-2 mb-4">
+            <i data-lucide="trending-up" class="w-5 h-5 text-[#EE4D2D]"></i>
+            <span>Top Bài Viết Đọc Nhiều</span>
+          </h3>
+          <div id="popular-posts-list" class="space-y-4">
+            <!-- Render bằng JS -->
+          </div>
+        </div>
+
+        <!-- KHUNG QUẢNG CÁO GOOGLE ADSENSE #2: SIDEBAR RECTANGLE (300x250) -->
+        <div class="adsense-block bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400 mb-2">
+            <span>Quảng cáo Google AdSense</span>
+            <span>300×250</span>
+          </div>
+          <div onclick="recordAdClick('Sidebar Rectangle 300x250')" class="ad-grid-bg rounded-2xl border border-dashed border-slate-300 p-5 text-center cursor-pointer hover:border-[#2563EB] transition group">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-[#2563EB] flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-extrabold text-sm text-[#0F172A] mb-1">Nâng Cấp Góc Làm Việc Thông Minh 2026</h4>
+            <p class="text-xs text-slate-600 mb-3">Giảm ngay 1.000.000₫ cho combo Bàn nâng hạ & Ghế công thái học chính hãng.</p>
+            <span class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-bold group-hover:bg-blue-700 transition">
+              Xem chi tiết <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- 6. GIAO DIỆN ĐỌC TOÀN VĂN BÀI REVIEW (ARTICLE READER VIEW)              -->
+  <!-- ======================================================================= -->
+  <section id="article-view" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-slide-up">
+    <button onclick="switchView('home', event)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#0F172A] hover:border-slate-300 shadow-sm mb-6 transition cursor-pointer">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      <span>Quay lại danh sách bài viết</span>
+    </button>
+
+    <article id="article-full-content" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Render toàn văn bài review bằng JS -->
+    </article>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 7. FOOTER CHUẨN XÉT DUYỆT GOOGLE ADSENSE (4 TRANG PHÁP LÝ BẮT BUỘC)     -->
+  <!-- ======================================================================= -->
+  <footer class="bg-[#0F172A] text-slate-400 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+        
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-[#EE4D2D]">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <span class="font-extrabold text-lg text-white">Góc Review <span class="text-[#EE4D2D]">Chuẩn</span></span>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">
+            Chuyên trang đánh giá sản phẩm độc lập, kiểm thử thực tế và so sánh giá minh bạch. Mọi liên kết sản phẩm đều được kiểm duyệt chất lượng từ gian hàng chính hãng (Mall).
+          </p>
+          <div class="pt-1 flex items-center gap-2 text-xs text-slate-300">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">Affiliate ID đang dùng: <strong id="footer-aff-id" class="text-amber-400">gocreview_vn</strong></span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="text-white font-bold text-sm">Danh mục nổi bật</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="switchView('home'); setCategory('Đồ gia dụng')" class="hover:text-white transition cursor-pointer">Đồ gia dụng thông minh</button></li>
+            <li><button onclick="switchView('home'); setCategory('Công nghệ')" class="hover:text-white transition cursor-pointer">Thiết bị Công nghệ & Setup</button></li>
+            <li><button onclick="switchView('home'); setCategory('Làm đẹp')" class="hover:text-white transition cursor-pointer">Chăm sóc sắc đẹp</button></li>
+            <li><button onclick="switchView('home'); setCategory('Sức khỏe')" class="hover:text-white transition cursor-pointer">Thiết bị chăm sóc Sức khỏe</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="text-white font-bold text-sm">Thông tin & Pháp lý (Google AdSense Ready)</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="openLegalPage('about')" class="hover:text-amber-400 transition cursor-pointer flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Giới thiệu (About Us)</button></li>
+            <li><button onclick="openLegalPage('contact')" class="hover:text-amber-400 transition cursor-pointer flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5"></i> Liên hệ (Contact Us)</button></li>
+            <li><button onclick="openLegalPage('privacy')" class="hover:text-amber-400 transition cursor-pointer flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Chính sách bảo mật (Privacy Policy)</button></li>
+            <li><button onclick="openLegalPage('disclosure')" class="hover:text-amber-400 transition cursor-pointer flex items-center gap-1.5"><i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Tuyên bố miễn trừ trách nhiệm Affiliate</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Góc Review Chuẩn. Bảo lưu mọi quyền.</p>
+        <p>Tối ưu chuẩn SEO, Google AdSense & Tiếp thị liên kết đa sàn.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL A: CÀI ĐẶT ID AFFILIATE (TỰ ĐỘNG GẮN TOÀN TRANG)                  -->
+  <!-- ======================================================================= -->
+  <div id="aff-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-slide-up">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 text-[#2563EB] flex items-center justify-center">
+            <i data-lucide="settings" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-[#0F172A] text-base">Cài Đặt ID Affiliate Toàn Website</h3>
+            <p class="text-xs text-slate-500">Nhập 1 lần — Tự động gắn vào mọi nút Mua hàng</p>
+          </div>
+        </div>
+        <button onclick="closeModal('aff-settings-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveAffiliateSettings(event)" class="space-y-4 mt-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Shopee / TikTok Affiliate ID của bạn *</label>
+          <input type="text" id="input-aff-id" required placeholder="VD: gocreview_vn" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#2563EB] outline-none font-medium" />
+          <p class="text-[11px] text-slate-500 mt-1">Mã định danh đối tác của bạn trên Shopee Affiliate, TikTok Shop hoặc AccessTrade.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nguồn chiến dịch (UTM Source)</label>
+          <input type="text" id="input-utm-source" required value="gocreviewchuan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#2563EB] outline-none" />
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1">
+          <span class="font-bold text-slate-700 block">Xem trước cấu trúc link tự động gắn trên web:</span>
+          <code id="preview-aff-structure" class="text-[#2563EB] break-all block font-mono text-[11px]">https://shopee.vn/search?keyword=...&utm_source=gocreviewchuan&aff_id=gocreview_vn</code>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('aff-settings-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Đóng</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-sm cursor-pointer">Lưu & Áp Dụng Toàn Trang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL B: CÔNG CỤ TẠO LINK AFFILIATE NHANH (QUICK LINK GENERATOR)        -->
+  <!-- ======================================================================= -->
+  <div id="link-generator-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-slide-up">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+            <i data-lucide="link-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-[#0F172A] text-base">Tạo Link Tiếp Thị Liên Kết Nhanh</h3>
+            <p class="text-xs text-slate-500">Chuyển đổi link Shopee / TikTok / Lazada gốc thành link kiếm tiền</p>
+          </div>
+        </div>
+        <button onclick="closeModal('link-generator-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 mt-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Dán đường link sản phẩm gốc tại đây *</label>
+          <input 
+            type="url" 
+            id="raw-product-url" 
+            oninput="generateQuickAffiliateLink()"
+            placeholder="VD: https://shopee.vn/may-hut-bui-dyson-v12-i.12345.67890" 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#EE4D2D] outline-none text-xs"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-emerald-700 mb-1">Link Affiliate đã gắn ID của bạn (Sẵn sàng chia sẻ):</label>
+          <div class="flex items-center gap-2">
+            <input 
+              type="text" 
+              id="generated-aff-url" 
+              readonly 
+              value="Nhập link gốc ở trên để tạo tự động..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-900 font-mono text-xs outline-none"
+            />
+            <button onclick="copyGeneratedLink()" class="px-4 py-2.5 rounded-xl bg-[#EE4D2D] hover:bg-[#D73211] text-white text-xs font-bold shrink-0 cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Sao chép</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 text-slate-300 rounded-xl p-3.5 text-xs space-y-1">
+          <p class="font-bold text-white">📌 Cách sử dụng:</p>
+          <p>Bạn có thể sao chép đường link này để dán vào bình luận TikTok, bài đăng Facebook, nhóm Zalo hoặc chèn vào bài viết mới trên website.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL C: ĐĂNG BÀI REVIEW MỚI (MINI-CMS)                                 -->
+  <!-- ======================================================================= -->
+  <div id="new-post-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 my-8 animate-slide-up">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <h3 class="font-extrabold text-[#0F172A] text-lg">Đăng Bài Review Sản Phẩm Mới</h3>
+          <p class="text-xs text-slate-500">Link sản phẩm sẽ tự động được gắn thêm Affiliate ID của bạn</p>
+        </div>
+        <button onclick="closeModal('new-post-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handlePublishPost(event)" class="space-y-4 mt-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu đề bài viết *</label>
+            <input type="text" id="post-title" required placeholder="VD: Review Máy lọc không khí Xiaomi Smart Air Purifier 4..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#2563EB] outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Danh mục *</label>
+            <select id="post-category" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#2563EB] outline-none bg-white">
+              <option value="Đồ gia dụng">Đồ gia dụng</option>
+              <option value="Công nghệ">Công nghệ</option>
+              <option value="Làm đẹp">Làm đẹp</option>
+              <option value="Sức khỏe">Sức khỏe</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tên sản phẩm *</label>
+            <input type="text" id="post-product" required placeholder="VD: Xiaomi Air Purifier 4" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#2563EB] outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Giá bán (VNĐ) *</label>
+            <input type="number" id="post-price" required placeholder="VD: 3290000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#2563EB] outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Điểm đánh giá (1 - 10) *</label>
+            <input type="number" id="post-score" step="0.1" min="1" max="10" value="9.2" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#2563EB] outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Link sản phẩm gốc (Shopee / TikTok Shop / Lazada) *</label>
+          <input type="url" id="post-raw-url" required placeholder="https://shopee.vn/..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#EE4D2D] outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-emerald-700 mb-1">Ưu điểm nổi bật (Mỗi ý 1 dòng)</label>
+            <textarea id="post-pros" rows="3" placeholder="Lọc bụi mịn PM2.5 cực nhanh&#10;Điều khiển qua app điện thoại tiện lợi" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none text-xs"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-rose-700 mb-1">Nhược điểm cần lưu ý (Mỗi ý 1 dòng)</label>
+            <textarea id="post-cons" rows="3" placeholder="Chi phí thay lõi lọc định kỳ khoảng 600k&#10;Chế độ Turbo hơi ồn vào ban đêm" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-rose-500 outline-none text-xs"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung đánh giá chi tiết *</label>
+          <textarea id="post-body" rows="4" required placeholder="Nhập trải nghiệm thực tế, thông số kỹ thuật và lời khuyên chọn mua..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#2563EB] outline-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('new-post-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Hủy</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#EE4D2D] hover:bg-[#D73211] text-white text-xs font-bold shadow-sm cursor-pointer">Xuất Bản Ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL D: 4 TRANG PHÁP LÝ CHUẨN GOOGLE ADSENSE                           -->
+  <!-- ======================================================================= -->
+  <div id="legal-page-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto animate-slide-up">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h3 id="legal-title" class="font-extrabold text-[#0F172A] text-lg">Thông tin pháp lý</h3>
+        <button onclick="closeModal('legal-page-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="legal-content" class="py-4 text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- TOAST THÔNG BÁO TRỰC QUAN KHI BẤM LINK AFFILIATE / COPY MÃ              -->
+  <!-- ======================================================================= -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 max-w-md w-full pointer-events-none space-y-2.5 px-4 sm:px-0"></div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT LOGIC TOÀN DIỆN                                             -->
+  <!-- ======================================================================= -->
+  <script>
+    // 1. CẤU HÌNH AFFILIATE ID TOÀN TRANG (LƯU TRONG LOCALSTORAGE)
+    let affConfig = JSON.parse(localStorage.getItem('grc_aff_config')) || {
+      affId: 'gocreview_vn',
+      utmSource: 'gocreviewchuan'
+    };
+
+    // Bộ đếm thống kê trực tiếp
+    let monetizationStats = JSON.parse(localStorage.getItem('grc_monetization_stats')) || {
+      clicks: 0,
+      revenue: 0
+    };
+
+    let isAdSenseEnabled = true;
+    let activeCategory = 'all';
+    let currentSearch = '';
+
+    // Hàm tự động gắn tham số Affiliate ID vào bất kỳ URL gốc nào
+    function buildAffiliateUrl(rawUrl, platformTag = 'web') {
+      try {
+        const urlObj = new URL(rawUrl);
+        urlObj.searchParams.set('utm_source', affConfig.utmSource);
+        urlObj.searchParams.set('utm_medium', platformTag);
+        urlObj.searchParams.set('aff_id', affConfig.affId);
+        return urlObj.toString();
+      } catch (e) {
+        const separator = rawUrl.includes('?') ? '&' : '?';
+        return `${rawUrl}${separator}utm_source=${encodeURIComponent(affConfig.utmSource)}&utm_medium=${encodeURIComponent(platformTag)}&aff_id=${encodeURIComponent(affConfig.affId)}`;
+      }
+    }
+
+    // 2. DỮ LIỆU TOP 4 SẢN PHẨM SO SÁNH BÁN CHẠY
+    const topComparisonProducts = [
+      {
+        badge: '🏆 Quán quân toàn diện',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        name: 'Máy hút bụi cầm tay Dyson V12 Detect Slim / Xiaomi G20',
+        score: '9.6/10',
+        price: 13490000,
+        oldPrice: 16990000,
+        highlight: 'Siêu nhẹ 2.2kg, đèn laser soi bụi mịn, lực hút 150AW chống rối tóc.',
+        shopeeUrl: 'https://shopee.vn/search?keyword=may+hut+bui+cam+tay+dyson+v12',
+        tiktokUrl: 'https://www.tiktok.com/search?q=may%20hut%20bui%20dyson%20v12',
+        img: 'https://placehold.co/120x120/F1F5F9/0F172A?text=Dyson+V12'
+      },
+      {
+        badge: '🔥 Bán chạy nhất',
+        badgeClass: 'bg-orange-100 text-orange-800',
+        name: 'Nồi chiên không dầu Philips NA221/00 (4.2 Lít)',
+        score: '9.4/10',
+        price: 1890000,
+        oldPrice: 2890000,
+        highlight: 'Công nghệ RapidAir giòn đều không cần lật, có cửa sổ kính quan sát.',
+        shopeeUrl: 'https://shopee.vn/search?keyword=noi+chien+khong+dau+philips+na221',
+        tiktokUrl: 'https://www.tiktok.com/search?q=noi%20chien%20khong%20dau%20philips',
+        img: 'https://placehold.co/120x120/F1F5F9/0F172A?text=Philips+NA221'
+      },
+      {
+        badge: '⌨️ Setup tốt nhất',
+        badgeClass: 'bg-blue-100 text-blue-800',
+        name: 'Bàn phím cơ không dây Keychron K2 Pro QMK/VIA',
+        score: '9.5/10',
+        price: 2190000,
+        oldPrice: 2650000,
+        highlight: 'Lót sẵn foam tiêu âm, keycap PBT Double-shot, hỗ trợ Mac & Windows.',
+        shopeeUrl: 'https://shopee.vn/search?keyword=ban+phim+co+keychron+k2+pro',
+        tiktokUrl: 'https://www.tiktok.com/search?q=ban%20phim%20co%20keychron%20k2%20pro',
+        img: 'https://placehold.co/120x120/F1F5F9/0F172A?text=Keychron+K2'
+      },
+      {
+        badge: '🎧 Chống ồn đỉnh cao',
+        badgeClass: 'bg-purple-100 text-purple-800',
+        name: 'Tai nghe chống ồn chủ động Sony WH-1000XM5',
+        score: '9.7/10',
+        price: 6490000,
+        oldPrice: 8490000,
+        highlight: 'Chống ồn ANC dẫn đầu thị trường, pin 30 giờ, đàm thoại 8 micro lọc gió.',
+        shopeeUrl: 'https://shopee.vn/search?keyword=tai+nghe+sony+wh+1000xm5',
+        tiktokUrl: 'https://www.tiktok.com/search?q=tai%20nghe%20sony%20wh1000xm5',
+        img: 'https://placehold.co/120x120/F1F5F9/0F172A?text=Sony+XM5'
+      }
+    ];
+
+    // 3. DỮ LIỆU 4 BÀI REVIEW CHI TIẾT CHUẨN SEO
+    const initialPosts = [
+      {
+        id: 101,
+        title: 'Đánh giá Máy hút bụi cầm tay Dyson V12 Detect Slim & Xiaomi G20: Chọn phân khúc nào?',
+        category: 'Đồ gia dụng',
+        date: '07/12/2026',
+        readTime: '7 phút đọc',
+        views: '14.2K lượt đọc',
+        score: 9.6,
+        productName: 'Máy hút bụi Dyson V12 Detect Slim',
+        price: 13490000,
+        rawUrl: 'https://shopee.vn/search?keyword=may+hut+bui+cam+tay+dyson+v12',
+        image: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=800&q=80',
+        summary: 'So sánh trực tiếp trải nghiệm thực tế sau 45 ngày sử dụng trên sàn gỗ và thảm lông: Liệu công nghệ laser soi bụi mịn của Dyson có bỏ xa Xiaomi G20 trong tầm giá?',
+        pros: [
+          'Trọng lượng siêu nhẹ chỉ 2.2kg, thao tác hút trần nhà và rèm cửa không mỏi cổ tay',
+          'Đèn laser xanh lá phát hiện rõ bụi mịn vô hình trên sàn gạch bóng',
+          'Nút bấm nguồn một chạm tiện lợi, không cần bóp giữ cò liên tục'
+        ],
+        cons: [
+          'Hộp bụi dung tích 0.35L hơi nhỏ nếu dọn nhà diện tích trên 120m²',
+          'Chi phí đầu tư ban đầu cao hơn gấp 3 lần so với Xiaomi Vacuum G20'
+        ],
+        sections: [
+          {
+            heading: '1. Thiết kế công thái học và trọng lượng thực tế',
+            text: 'Điểm ăn tiền lớn nhất của Dyson V12 Detect Slim nằm ở sự cân bằng trọng tâm. Khi tháo ống nối dài để hút sofa hoặc nội thất ô tô, máy gọn nhẹ như một chiếc máy sấy tóc cao cấp.'
+          },
+          {
+            heading: '2. Hiệu năng hút bụi mịn và lông thú cưng',
+            text: 'Trong bài kiểm tra thực tế với 100g bụi mịn và tóc rụng trên thảm nỉ, đầu hút chống rối Hair Screw xử lý sạch 99.4% chỉ sau một lượt đẩy mà không hề bị quấn tóc vào trục.'
+          },
+          {
+            heading: '3. Thời lượng pin và kết luận chọn mua',
+            text: 'Ở chế độ Auto tự động điều chỉnh lực hút, máy trụ được 40 phút liên tục. Nếu ngân sách dư dả, Dyson V12 là lựa chọn số 1; ngược lại Xiaomi G20 ở mức 3,49 triệu đáp ứng tốt 85% nhu cầu.'
+          }
+        ]
+      },
+      {
+        id: 102,
+        title: 'Review Nồi chiên không dầu Philips NA221/00 sau 3 tháng: Có đáng tiền hơn nồi giá rẻ?',
+        category: 'Đồ gia dụng',
+        date: '05/12/2026',
+        readTime: '6 phút đọc',
+        views: '11.8K lượt đọc',
+        score: 9.4,
+        productName: 'Nồi chiên không dầu Philips NA221/00',
+        price: 1890000,
+        rawUrl: 'https://shopee.vn/search?keyword=noi+chien+khong+dau+philips+na221',
+        image: 'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80',
+        summary: 'Phân tích độ giòn của thực phẩm, mức tiêu thụ điện năng và độ bền lớp chống dính của mẫu nồi chiên có cửa sổ kính bán chạy nhất nhà Philips.',
+        pros: [
+          'Công nghệ RapidAir đáy hình sao giúp thực phẩm chín vàng đều, tách tới 90% mỡ thừa',
+          'Cửa sổ kính trong suốt kèm đèn chiếu sáng giúp theo dõi độ chín không cần mở nồi',
+          'Lòng nồi chống dính cực kỳ bền bỉ, vệ sinh nhẹ nhàng bằng khăn mềm'
+        ],
+        cons: [
+          'Dung tích 4.2L phù hợp gia đình 2–4 người, không để vừa nguyên con gà lớn trên 1.8kg'
+        ],
+        sections: [
+          {
+            heading: '1. Trải nghiệm nướng thực tế không cần lật trở',
+            text: 'Nhờ thiết kế luồng khí xoáy đối lưu đặc trưng của Philips, cánh gà và khoai tây chiên chín vàng giòn cả mặt dưới mà không cần phải kéo khay ra lật giữa chừng.'
+          },
+          {
+            heading: '2. Độ an toàn vật liệu và độ ồn khi vận hành',
+            text: 'Nồi không có mùi nhựa mới ngay từ lần đun thử đầu tiên. Độ ồn quạt gió chỉ khoảng 52dB, êm hơn đáng kể so với các dòng nồi cơ giá rẻ.'
+          }
+        ]
+      },
+      {
+        id: 103,
+        title: 'Đánh giá Bàn phím cơ Keychron K2 Pro & Tai nghe Sony WH-1000XM5 cho góc làm việc',
+        category: 'Công nghệ',
+        date: '03/12/2026',
+        readTime: '8 phút đọc',
+        views: '9.6K lượt đọc',
+        score: 9.5,
+        productName: 'Bàn phím cơ Keychron K2 Pro QMK/VIA',
+        price: 2190000,
+        rawUrl: 'https://shopee.vn/search?keyword=ban+phim+co+keychron+k2+pro',
+        image: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=80',
+        summary: 'Bộ đôi nâng tầm sự tập trung cho lập trình viên và người làm sáng tạo nội dung: Cảm giác gõ đầm chắc chuẩn custom kết hợp khả năng chống ồn tuyệt đối.',
+        pros: [
+          'Keychron K2 Pro lót sẵn foam tiêu âm silicon cho âm gõ trầm ấm ngay khi mở hộp',
+          'Hỗ trợ phần mềm QMK/VIA tùy biến mọi phím bấm và chuyển đổi nhanh 3 thiết bị Bluetooth',
+          'Keycap PBT Double-shot chống bóng mồ hôi tay sau thời gian dài sử dụng'
+        ],
+        cons: [
+          'Cạnh trước bàn phím hơi cao, nên trang bị thêm kê tay gỗ để bảo vệ cổ tay'
+        ],
+        sections: [
+          {
+            heading: '1. Cảm giác gõ phím sau 10.000 từ soạn thảo',
+            text: 'So với bản K2 thường đời cũ, phiên bản K2 Pro cải thiện triệt để tiếng vang rỗng nhờ tấm lót silicon tiêu âm và thanh cân bằng (stabilizer) dạng screw-in chắc chắn.'
+          },
+          {
+            heading: '2. Kết hợp cùng Sony WH-1000XM5 trong văn phòng mở',
+            text: 'Khi kết hợp gõ phím cùng tai nghe chống ồn Sony WH-1000XM5, toàn bộ tiếng ồn điều hòa và trò chuyện xung quanh được triệt tiêu tới 95%.'
+          }
+        ]
+      },
+      {
+        id: 104,
+        title: 'Top 3 Máy tăm nước & Bàn chải điện chăm sóc sức khỏe răng miệng đáng đầu tư 2026',
+        category: 'Sức khỏe',
+        date: '01/12/2026',
+        readTime: '5 phút đọc',
+        views: '8.4K lượt đọc',
+        score: 9.1,
+        productName: 'Máy tăm nước cầm tay Panasonic EW1511',
+        price: 2150000,
+        rawUrl: 'https://shopee.vn/search?keyword=may+tam+nuoc+panasonic+ew1511',
+        image: 'https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=800&q=80',
+        summary: 'Đánh giá chi tiết công nghệ sóng siêu âm Ultrasonic trên máy tăm nước Panasonic EW1511 và Oral-B iO: Làm sạch mảng bám kẽ răng mà không gây chảy máu nướu.',
+        pros: [
+          'Công nghệ tia nước siêu âm bọt khí làm sạch sâu kẽ răng nhưng vẫn êm dịu với nướu nhạy cảm',
+          '5 mức điều chỉnh áp lực nước phù hợp cả người đang niềng răng',
+          'Sạc đầy siêu tốc chỉ trong 1 giờ trên đế sạc không dây chống nước IPX7'
+        ],
+        cons: [
+          'Bình chứa nước 200ml cần châm thêm 1 lần nếu vệ sinh kỹ toàn bộ hàm răng'
+        ],
+        sections: [
+          {
+            heading: '1. Tại sao tia nước siêu âm tốt hơn tia nước xung thông thường?',
+            text: 'Tia nước trộn bọt khí siêu âm tạo ra các vi sóng xung kích giúp bóc tách mảng bám hiệu quả mà không cần tăng áp lực tia nước quá gắt gây tổn thương lợi.'
+          }
+        ]
+      }
+    ];
+
+    let posts = JSON.parse(localStorage.getItem('grc_posts_v2')) || initialPosts;
+
+    // 4. CẬP NHẬT UI ĐỒNG BỘ AFFILIATE ID & THỐNG KÊ
+    function syncAffiliateUI() {
+      document.getElementById('topbar-aff-id').textContent = affConfig.affId;
+      document.getElementById('table-aff-badge').textContent = affConfig.affId;
+      document.getElementById('footer-aff-id').textContent = affConfig.affId;
+      document.getElementById('input-aff-id').value = affConfig.affId;
+      document.getElementById('input-utm-source').value = affConfig.utmSource;
+      document.getElementById('preview-aff-structure').textContent = `https://shopee.vn/search?keyword=...&utm_source=${affConfig.utmSource}&aff_id=${affConfig.affId}`;
+
+      document.getElementById('topbar-clicks').textContent = monetizationStats.clicks;
+      document.getElementById('topbar-revenue').textContent = formatCurrency(monetizationStats.revenue);
+    }
+
+    function formatCurrency(val) {
+      return new Intl.NumberFormat('vi-VN').format(Math.round(val)) + '₫';
+    }
+
+    // 5. RENDER BẢNG SO SÁNH TOP 4 SẢN PHẨM
+    function renderComparisonTable() {
+      const tbody = document.getElementById('comparison-tbody');
+      tbody.innerHTML = topComparisonProducts.map(item => {
+        const trackedShopee = buildAffiliateUrl(item.shopeeUrl, 'shopee_table');
+        const trackedTiktok = buildAffiliateUrl(item.tiktokUrl, 'tiktok_table');
+
+        return `
+          <tr class="hover:bg-orange-50/30 transition">
+            <td class="p-4">
+              <div class="flex items-center gap-3.5">
+                <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shrink-0" />
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md ${item.badgeClass} text-[11px] font-bold mb-1">${item.badge}</span>
+                  <div class="font-bold text-[#0F172A] leading-snug">${item.name}</div>
+                  <div class="text-xs text-slate-500 mt-1">Điểm đánh giá: <strong class="text-[#EE4D2D]">${item.score}</strong></div>
+                </div>
+              </div>
+            </td>
+            <td class="p-4 whitespace-nowrap">
+              <span class="text-xs text-slate-400 line-through block">${formatCurrency(item.oldPrice)}</span>
+              <span class="font-extrabold text-base text-[#0F172A]">${formatCurrency(item.price)}</span>
+            </td>
+            <td class="p-4 text-xs text-slate-600 max-w-xs leading-relaxed">
+              ${item.highlight}
+            </td>
+            <td class="p-4 text-center whitespace-nowrap">
+              <div class="flex flex-col gap-2">
+                <a 
+                  href="${trackedShopee}" 
+                  target="_blank" 
+                  rel="nofollow sponsored noopener"
+                  onclick="handleAffiliateClick(event, '${item.name.replace(/'/g, "\\'")}', 'Shopee Mall', ${item.price}, '${trackedShopee}')"
+                  class="px-4 py-2 rounded-xl bg-[#EE4D2D] hover:bg-[#D73211] text-white font-bold text-xs shadow-sm transition inline-flex items-center justify-center gap-1.5"
+                >
+                  <span>Mua ngay tại Shopee</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a 
+                  href="${trackedTiktok}" 
+                  target="_blank" 
+                  rel="nofollow sponsored noopener"
+                  onclick="handleAffiliateClick(event, '${item.name.replace(/'/g, "\\'")}', 'TikTok Shop', ${item.price}, '${trackedTiktok}')"
+                  class="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition inline-flex items-center justify-center gap-1.5"
+                >
+                  <span>Xem giá TikTok Shop</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 6. RENDER DANH SÁCH BÀI REVIEW & SIDEBAR TOP BÀI ĐỌC NHIỀU
+    function renderPostsList() {
+      const container = document.getElementById('posts-container');
+      const filtered = posts.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const q = currentSearch.toLowerCase();
+        const matchSearch = p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.productName.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('post-counter').textContent = `${filtered.length} bài viết`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-3">
+            <p class="text-slate-600 font-semibold">Không tìm thấy bài đánh giá phù hợp với từ khóa "${currentSearch}".</p>
+            <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold cursor-pointer">Xem tất cả bài viết</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(post => {
+        const affLink = buildAffiliateUrl(post.rawUrl, 'article_card');
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col sm:flex-row group">
+            <div onclick="openArticle(${post.id})" class="sm:w-64 shrink-0 bg-slate-100 relative overflow-hidden cursor-pointer">
+              <img src="${post.image}" onerror="this.src='https://placehold.co/600x400/1E293B/F8FAFC?text=Review+Chuan'" alt="${post.title}" class="w-full h-48 sm:h-full object-cover group-hover:scale-105 transition duration-300" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-[#0F172A]/90 text-white text-xs font-extrabold backdrop-blur-sm">
+                Điểm: ${post.score}/10
+              </span>
+            </div>
+
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2">
+                  <span class="font-bold text-[#2563EB]">${post.category}</span>
+                  <span>•</span>
+                  <span>${post.date}</span>
+                  <span>•</span>
+                  <span>${post.readTime}</span>
+                </div>
+
+                <h3 onclick="openArticle(${post.id})" class="text-lg font-extrabold text-[#0F172A] group-hover:text-[#2563EB] transition cursor-pointer leading-snug mb-2">
+                  ${post.title}
+                </h3>
+
+                <p class="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed mb-4">
+                  ${post.summary}
+                </p>
+              </div>
+
+              <div class="pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] text-slate-400 block">Giá tham khảo</span>
+                  <span class="font-extrabold text-sm text-[#0F172A]">${formatCurrency(post.price)}</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button onclick="openArticle(${post.id})" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer">
+                    Đọc toàn văn
+                  </button>
+                  <a 
+                    href="${affLink}" 
+                    target="_blank" 
+                    rel="nofollow sponsored noopener"
+                    onclick="handleAffiliateClick(event, '${post.productName.replace(/'/g, "\\'")}', 'Shopee Mall', ${post.price}, '${affLink}')"
+                    class="px-4 py-2 rounded-xl bg-[#EE4D2D] hover:bg-[#D73211] text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1.5"
+                  >
+                    <span>Mua ngay tại Shopee</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Render Top bài đọc nhiều ở Sidebar
+      const popularContainer = document.getElementById('popular-posts-list');
+      popularContainer.innerHTML = posts.slice(0, 4).map((p, idx) => `
+        <div onclick="openArticle(${p.id})" class="flex items-start gap-3 cursor-pointer group pb-3 border-b border-slate-100 last:border-none last:pb-0">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-[#0F172A] group-hover:text-white text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 transition">
+            ${idx + 1}
+          </span>
+          <div>
+            <h4 class="text-xs font-bold text-[#0F172A] group-hover:text-[#2563EB] leading-snug transition">${p.title}</h4>
+            <span class="text-[11px] text-slate-400 mt-0.5 block">${p.views} • Điểm ${p.score}/10</span>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // 7. MỞ BÀI REVIEW TOÀN VĂN (CÓ MỤC LỤC, ƯU/NHƯỢC ĐIỂM, MÃ GIẢM GIÁ, ADSENSE GIỮA BÀI)
+    function openArticle(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+
+      const trackedShopee = buildAffiliateUrl(post.rawUrl, 'article_detail');
+      const trackedTiktok = buildAffiliateUrl(`https://www.tiktok.com/search?q=${encodeURIComponent(post.productName)}`, 'article_tiktok');
+
+      const tocItems = (post.sections || []).map((s, i) => `
+        <li><a href="#sec-${i}" class="text-[#2563EB] hover:underline font-medium">${s.heading}</a></li>
+      `).join('');
+
+      const sectionsHtml = (post.sections || []).map((s, i) => `
+        <div id="sec-${i}" class="space-y-2 scroll-mt-28">
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">${s.heading}</h3>
+          <p class="text-slate-700 text-sm sm:text-base leading-relaxed">${s.text}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('article-full-content').innerHTML = `
+        <div class="p-6 sm:p-10 space-y-6">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-[#2563EB] font-bold">${post.category}</span>
+            <span class="text-slate-500">Cập nhật: ${post.date}</span>
+            <span class="text-slate-500">• ${post.readTime}</span>
+            <span class="text-slate-500">• ${post.views}</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight">${post.title}</h1>
+
+          <!-- Box Sản Phẩm & Nút Mua Nhanh Đầu Bài -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="${post.image}" alt="${post.productName}" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0" />
+              <div>
+                <span class="text-[11px] font-bold uppercase text-emerald-600">Sản phẩm được kiểm thử</span>
+                <h4 class="font-extrabold text-[#0F172A] text-base">${post.productName}</h4>
+                <p class="text-xs text-slate-600">Điểm đánh giá: <strong class="text-[#EE4D2D]">${post.score}/10</strong> • Giá từ <strong>${formatCurrency(post.price)}</strong></p>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+              <a href="${trackedShopee}" target="_blank" rel="nofollow sponsored noopener" onclick="handleAffiliateClick(event, '${post.productName.replace(/'/g, "\\'")}', 'Shopee Mall', ${post.price}, '${trackedShopee}')" class="px-4 py-2.5 rounded-xl bg-[#EE4D2D] hover:bg-[#D73211] text-white font-bold text-xs shadow-sm transition text-center inline-flex items-center justify-center gap-1.5">
+                <span>Mua ngay tại Shopee</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="${trackedTiktok}" target="_blank" rel="nofollow sponsored noopener" onclick="handleAffiliateClick(event, '${post.productName.replace(/'/g, "\\'")}', 'TikTok Shop', ${post.price}, '${trackedTiktok}')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition text-center inline-flex items-center justify-center gap-1.5">
+                <span>Xem giá TikTok Shop</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mục lục bài viết (Table of Contents) -->
+          <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700 mb-2 flex items-center gap-1.5">
+              <i data-lucide="list" class="w-4 h-4 text-[#2563EB]"></i> Mục lục bài đánh giá
+            </h4>
+            <ul class="space-y-1.5 text-xs sm:text-sm pl-1">${tocItems}</ul>
+          </div>
+
+          <!-- Hộp Ưu điểm & Nhược điểm -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
+              <h4 class="font-extrabold text-emerald-900 text-xs uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                <i data-lucide="thumbs-up" class="w-4 h-4 text-emerald-600"></i> Ưu điểm nổi bật
+              </h4>
+              <ul class="space-y-2 text-xs sm:text-sm text-emerald-950">
+                ${(post.pros || []).map(item => `<li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>${item}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-5">
+              <h4 class="font-extrabold text-rose-900 text-xs uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                <i data-lucide="thumbs-down" class="w-4 h-4 text-rose-500"></i> Nhược điểm cần lưu ý
+              </h4>
+              <ul class="space-y-2 text-xs sm:text-sm text-rose-950">
+                ${(post.cons || []).map(item => `<li class="flex items-start gap-2"><i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i><span>${item}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Nội dung các phần phân tích -->
+          <div class="space-y-6 pt-2">
+            <p class="text-slate-800 font-medium text-sm sm:text-base leading-relaxed">${post.summary}</p>
+            ${sectionsHtml}
+          </div>
+
+          <!-- KHUNG QUẢNG CÁO GOOGLE ADSENSE #3: IN-ARTICLE AD -->
+          <div class="adsense-block ${isAdSenseEnabled ? '' : 'hidden'}">
+            <div onclick="recordAdClick('In-Article Native Ad')" class="ad-grid-bg bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-4 text-center cursor-pointer hover:border-[#2563EB] transition">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Quảng cáo trong bài viết • Google AdSense</span>
+              <p class="text-sm font-extrabold text-[#0F172A]">Săn Deal Công Nghệ & Gia Dụng Chính Hãng Giảm Tới 45%</p>
+              <span class="text-xs font-bold text-[#2563EB] underline mt-1 inline-block">Khám phá ngay →</span>
+            </div>
+          </div>
+
+          <!-- Hộp Mã Giảm Giá Sao Chép 1 Chạm & Nút CTA Nổi Bật -->
+          <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div class="space-y-2 text-center sm:text-left">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 text-[11px] font-bold">
+                🎟️ Voucher độc quyền Góc Review Chuẩn
+              </span>
+              <h4 class="text-lg sm:text-xl font-extrabold">Giảm thêm 50.000₫ cho đơn hàng chính hãng</h4>
+              <div class="inline-flex items-center gap-2 bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl">
+                <code class="text-amber-400 font-extrabold text-sm">GOCREVIEW50K</code>
+                <button onclick="copyVoucher('GOCREVIEW50K')" class="px-2.5 py-1 rounded-lg bg-[#2563EB] hover:bg-blue-600 text-white text-xs font-bold cursor-pointer">Sao chép 1 chạm</button>
+              </div>
+            </div>
+
+            <a 
+              href="${trackedShopee}" 
+              target="_blank" 
+              rel="nofollow sponsored noopener"
+              onclick="handleAffiliateClick(event, '${post.productName.replace(/'/g, "\\'")}', 'Shopee Mall (Áp mã GOCREVIEW50K)', ${post.price}, '${trackedShopee}')"
+              class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#EE4D2D] hover:bg-[#D73211] text-white font-extrabold text-sm shadow-lg transition text-center inline-flex items-center justify-center gap-2 shrink-0"
+            >
+              <span>Mua Ngay Tại Shopee</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      `;
+
+      switchView('article');
+      lucide.createIcons();
+    }
+
+    function switchView(view, e) {
+      if (e) e.preventDefault();
+      if (view === 'article') {
+        document.getElementById('home-view').classList.add('hidden');
+        document.getElementById('article-view').classList.remove('hidden');
+      } else {
+        document.getElementById('article-view').classList.add('hidden');
+        document.getElementById('home-view').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 8. XỬ LÝ CLICK AFFILIATE & ADSENSE (CỘNG DOANH THU & HIỂN THỊ LINK TRACKING THỰC TẾ)
+    function handleAffiliateClick(event, productName, merchant, price, fullTrackingUrl) {
+      // Tăng bộ đếm click và hoa hồng ước tính (trung bình 6% hoa hồng * 12% tỷ lệ chốt đơn)
+      const commissionGain = Math.max(Math.round(price * 0.06 * 0.12), 2000);
+      monetizationStats.clicks += 1;
+      monetizationStats.revenue += commissionGain;
+      localStorage.setItem('grc_monetization_stats', JSON.stringify(monetizationStats));
+      syncAffiliateUI();
+
+      // Hiển thị thông báo chi tiết đường link tracking đang mở
+      showNotification(
+        `Đang mở ${merchant} với ID: ${affConfig.affId}`,
+        `Sản phẩm: <strong>${productName}</strong><br/>
+         <span class="text-[11px] text-amber-300 break-all block mt-1">URL Tracking: ${fullTrackingUrl}</span>
+         <span class="text-emerald-400 font-bold text-xs block mt-1">+${formatCurrency(commissionGain)} hoa hồng ước tính đã ghi nhận!</span>`
+      );
+      // Lưu ý: thẻ <a> có target="_blank" nên trình duyệt vẫn mở tab sản phẩm thực tế bình thường
+    }
+
+    function recordAdClick(slotTitle) {
+      monetizationStats.clicks += 1;
+      monetizationStats.revenue += 2500;
+      localStorage.setItem('grc_monetization_stats', JSON.stringify(monetizationStats));
+      syncAffiliateUI();
+
+      showNotification(
+        `Ghi nhận click Google AdSense`,
+        `Vị trí: <strong>${slotTitle}</strong><br/><span class="text-sky-300 font-bold text-xs">+2.500₫ doanh thu quảng cáo đã cộng vào bộ đếm!</span>`
+      );
+    }
+
+    function toggleAdSense() {
+      isAdSenseEnabled = !isAdSenseEnabled;
+      document.querySelectorAll('.adsense-block').forEach(el => {
+        el.classList.toggle('hidden', !isAdSenseEnabled);
+      });
+      const label = document.getElementById('ads-toggle-label');
+      label.textContent = isAdSenseEnabled ? 'BẬT' : 'TẮT';
+      label.className = isAdSenseEnabled ? 'text-emerald-400' : 'text-rose-400';
+    }
+
+    // 9. LƯU CÀI ĐẶT ID AFFILIATE & CẬP NHẬT TOÀN TRANG
+    function saveAffiliateSettings(e) {
+      e.preventDefault();
+      const newId = document.getElementById('input-aff-id').value.trim() || 'gocreview_vn';
+      const newUtm = document.getElementById('input-utm-source').value.trim() || 'gocreviewchuan';
+
+      affConfig = { affId: newId, utmSource: newUtm };
+      localStorage.setItem('grc_aff_config', JSON.stringify(affConfig));
+
+      syncAffiliateUI();
+      renderComparisonTable();
+      renderPostsList();
+      closeModal('aff-settings-modal');
+
+      showNotification(
+        'Đã cập nhật ID Affiliate toàn trang!',
+        `Toàn bộ đường link sản phẩm trên website đã tự động gắn <strong>aff_id=${newId}</strong>.`
+      );
+    }
+
+    // 10. CÔNG CỤ TẠO LINK AFFILIATE NHANH
+    function generateQuickAffiliateLink() {
+      const raw = document.getElementById('raw-product-url').value.trim();
+      const output = document.getElementById('generated-aff-url');
+      if (!raw) {
+        output.value = 'Nhập link gốc ở trên để tạo tự động...';
+        return;
+      }
+      output.value = buildAffiliateUrl(raw, 'quick_share');
+    }
+
+    function copyGeneratedLink() {
+      const input = document.getElementById('generated-aff-url');
+      if (!input.value.startsWith('http')) {
+        showNotification('Chưa có đường link', 'Vui lòng dán đường link sản phẩm Shopee, TikTok hoặc Lazada gốc trước.');
+        return;
+      }
+      input.select();
+      document.execCommand('copy');
+      showNotification('Đã sao chép Link Affiliate!', `<span class="break-all text-[11px] text-emerald-300">${input.value}</span>`);
+    }
+
+    // 11. ĐĂNG BÀI REVIEW MỚI (LƯU LOCALSTORAGE)
+    function handlePublishPost(e) {
+      e.preventDefault();
+      const title = document.getElementById('post-title').value.trim();
+      const category = document.getElementById('post-category').value;
+      const productName = document.getElementById('post-product').value.trim();
+      const price = Number(document.getElementById('post-price').value) || 1500000;
+      const score = Number(document.getElementById('post-score').value) || 9.0;
+      const rawUrl = document.getElementById('post-raw-url').value.trim();
+      const pros = document.getElementById('post-pros').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const cons = document.getElementById('post-cons').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const bodyText = document.getElementById('post-body').value.trim();
+
+      const newPost = {
+        id: Date.now(),
+        title,
+        category,
+        date: new Date().toLocaleDateString('vi-VN'),
+        readTime: '5 phút đọc',
+        views: 'Mới đăng',
+        score,
+        productName,
+        price,
+        rawUrl,
+        image: 'https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=800&q=80',
+        summary: bodyText.slice(0, 155) + (bodyText.length > 155 ? '...' : ''),
+        pros: pros.length ? pros : ['Chất lượng hoàn thiện tốt trong phân khúc giá', 'Gian hàng chính hãng bảo hành đầy đủ'],
+        cons: cons.length ? cons : ['Nên áp thêm voucher sàn vào khung giờ Flash Sale để có giá tốt nhất'],
+        sections: [
+          {
+            heading: '1. Đánh giá trải nghiệm thực tế',
+            text: bodyText
+          }
+        ]
+      };
+
+      posts.unshift(newPost);
+      localStorage.setItem('grc_posts_v2', JSON.stringify(posts));
+
+      renderPostsList();
+      closeModal('new-post-modal');
+      e.target.reset();
+      switchView('home');
+
+      showNotification(
+        'Xuất bản bài review thành công!',
+        `Bài viết <strong>"${title}"</strong> đã được đăng lên trang chủ và tự động gắn ID <strong>${affConfig.affId}</strong>.`
+      );
+    }
+
+    // 12. LỌC DANH MỤC, TÌM KIẾM, COPY VOUCHER & 4 TRANG PHÁP LÝ ADSENSE
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.nav-cat-btn, .filter-pill').forEach(btn => {
+        const isMatch = btn.dataset.category === cat;
+        if (isMatch) {
+          btn.classList.add('bg-[#0F172A]', 'text-white', 'font-bold');
+          btn.classList.remove('bg-slate-100', 'text-slate-600', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-[#0F172A]', 'text-white', 'font-bold');
+          if (btn.classList.contains('filter-pill')) {
+            btn.classList.add('bg-slate-100', 'text-slate-700');
+          } else {
+            btn.classList.add('text-slate-600');
+          }
+        }
+      });
+      document.getElementById('list-heading').innerHTML = `
+        <i data-lucide="book-open-check" class="w-5 h-5 text-[#2563EB]"></i>
+        <span>${cat === 'all' ? 'Bài Đánh Giá Chi Tiết Mới Nhất' : 'Chuyên mục: ' + cat}</span>
+      `;
+      renderPostsList();
+    }
+
+    function handleSearchInput(val) {
+      currentSearch = val.trim();
+      renderPostsList();
+    }
+
+    function resetFilters() {
+      currentSearch = '';
+      document.getElementById('search-box').value = '';
+      setCategory('all');
+    }
+
+    function copyVoucher(code) {
+      const temp = document.createElement('input');
+      temp.value = code;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showNotification(`Đã sao chép mã: ${code}`, 'Hãy dán mã này ở bước thanh toán trên Shopee hoặc TikTok Shop để được giảm thêm 50.000₫.');
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const email = document.getElementById('sub-email').value;
+      const msg = document.getElementById('sub-message');
+      msg.textContent = `✓ Cảm ơn bạn! Bộ mã giảm giá tuần này đã được gửi tới ${email}.`;
+      msg.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function openLegalPage(type) {
+      const titleEl = document.getElementById('legal-title');
+      const contentEl = document.getElementById('legal-content');
+
+      const legalDocs = {
+        about: {
+          title: 'Giới thiệu về Góc Review Chuẩn (About Us)',
+          html: `
+            <p><strong>Góc Review Chuẩn</strong> là chuyên trang đánh giá sản phẩm công nghệ, đồ gia dụng, sức khỏe và làm đẹp hoạt động theo tiêu chí trung thực, khách quan và dựa trên dữ liệu kiểm thử thực tế.</p>
+            <p>Sứ mệnh của chúng tôi là giúp người tiêu dùng Việt Nam tiết kiệm thời gian tìm hiểu, tránh mua nhầm hàng kém chất lượng và luôn tiếp cận được mức giá ưu đãi nhất từ các gian hàng chính hãng (Official Mall).</p>
+          `
+        },
+        contact: {
+          title: 'Liên hệ & Gửi yêu cầu đánh giá (Contact Us)',
+          html: `
+            <p>Nếu bạn có câu hỏi tư vấn chọn mua sản phẩm hoặc muốn hợp tác truyền thông, vui lòng gửi tin nhắn trực tiếp cho ban biên tập:</p>
+            <form onsubmit="handleContactSubmit(event)" class="space-y-3 pt-2">
+              <input type="text" required placeholder="Họ và tên của bạn" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-[#2563EB]" />
+              <input type="email" required placeholder="Email liên hệ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-[#2563EB]" />
+              <textarea rows="3" required placeholder="Nội dung tin nhắn..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-[#2563EB]"></textarea>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">Gửi Tin Nhắn</button>
+            </form>
+            <p id="contact-feedback" class="hidden text-emerald-600 font-bold text-xs pt-2"></p>
+          `
+        },
+        privacy: {
+          title: 'Chính sách bảo mật (Privacy Policy)',
+          html: `
+            <p><strong>Góc Review Chuẩn</strong> cam kết bảo vệ quyền riêng tư của người truy cập. Website sử dụng cookie tiêu chuẩn để phân tích lưu lượng truy cập ẩn danh và hiển thị quảng cáo phù hợp thông qua mạng lưới <strong>Google AdSense</strong>.</p>
+            <p>Bên thứ ba, bao gồm Google, sử dụng cookie để phân phát quảng cáo dựa trên các lượt truy cập trước đó của người dùng vào trang web này hoặc các trang web khác. Chúng tôi không bao giờ bán hoặc chia sẻ dữ liệu cá nhân của độc giả.</p>
+          `
+        },
+        disclosure: {
+          title: 'Tuyên bố miễn trừ trách nhiệm Affiliate (Affiliate Disclosure)',
+          html: `
+            <p><strong>Góc Review Chuẩn</strong> tham gia các chương trình tiếp thị liên kết (Affiliate Marketing) hợp pháp với Shopee Affiliate, TikTok Shop Affiliate, Lazada và AccessTrade.</p>
+            <p>Khi bạn nhấp vào các nút <em>"Mua ngay tại Shopee"</em> hoặc <em>"Xem giá TikTok Shop"</em> trên trang và thực hiện giao dịch, chúng tôi có thể nhận được một khoản hoa hồng giới thiệu từ sàn thương mại điện tử. Khoản hoa hồng này giúp duy trì hoạt động kiểm thử sản phẩm độc lập và hoàn toàn không làm phát sinh bất kỳ chi phí nào cho người mua.</p>
+          `
+        }
+      };
+
+      titleEl.textContent = legalDocs[type].title;
+      contentEl.innerHTML = legalDocs[type].html;
+      openModal('legal-page-modal');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const fb = document.getElementById('contact-feedback');
+      fb.textContent = '✓ Tin nhắn của bạn đã được gửi tới Ban biên tập Góc Review Chuẩn. Chúng tôi sẽ phản hồi trong 24h!';
+      fb.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showNotification(title, bodyHtml) {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-[#0F172A] text-white border border-slate-700 rounded-2xl p-4 shadow-2xl animate-slide-up';
+      el.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="text-xs leading-relaxed">
+            <p class="font-extrabold text-amber-400 text-sm mb-1">${title}</p>
+            <div class="text-slate-200">${bodyHtml}</div>
+          </div>
+          <button onclick="this.parentElement.parentElement.remove()" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+        </div>
+      `;
+      box.appendChild(el);
+      setTimeout(() => {
+        if (el.parentElement) el.remove();
+      }, 6000);
+    }
+
+    // Khởi chạy toàn bộ ứng dụng khi tải trang
+    window.addEventListener('DOMContentLoaded', () => {
+      syncAffiliateUI();
+      renderComparisonTable();
+      renderPostsList();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
